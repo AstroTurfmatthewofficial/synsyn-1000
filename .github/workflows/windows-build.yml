@@ -31,9 +31,9 @@ jobs:
         shell: bash
         run: git clone --depth 1 --branch "$JUCE_TAG" https://github.com/juce-framework/JUCE.git external/JUCE
 
-      - name: Configure (Visual Studio, x64, Release)
+      - name: Configure (newest installed Visual Studio, x64, Release)
         shell: bash
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVSTFORGE_BUILD_TESTS=OFF
+        run: cmake -S . -B build -A x64 -DVSTFORGE_BUILD_TESTS=OFF
 
       - name: Build VST3 and Standalone
         shell: bash
