@@ -1763,8 +1763,8 @@ int main (int argc, char* argv[])
                         && juce::String (vf::legal::aboutText()).contains ("VST is a registered trademark of Steinberg Media Technologies GmbH."),
                     juce::String (img.getWidth()) + "x" + juce::String (img.getHeight()));
         }
-        result ("About text carries the AGPLv3 notice + source placeholder", juce::String (vf::legal::aboutText()).contains ("GNU Affero General Public License")
-                    && juce::String (vf::legal::aboutText()).contains ("PLACEHOLDER"), "");
+        result ("About text carries the AGPLv3 notice + public source URL", juce::String (vf::legal::aboutText()).contains ("GNU Affero General Public License")
+                    && juce::String (vf::legal::aboutText()).contains ("https://github.com/AstroTurfmatthewofficial/synsyn-1000"), "");
     }
 
     std::printf ("%s\n", ok ? "ALL CHECKS PASSED" : "SOME CHECKS FAILED");

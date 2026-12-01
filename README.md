@@ -54,8 +54,9 @@ Tests (offline renders and checks; needs `xvfb` for the editor snapshots):
 xvfb-run -a build/VSTForgeRenderTest_artefacts/Release/VSTForgeRenderTest renders
 ```
 
-Windows: not yet available. JUCE 8 does not support MinGW; a Windows build needs MSVC
-or clang-cl (see NOTES.md).
+Windows x64 (VST3 + Standalone) is built with MSVC on GitHub Actions (see
+`.github/workflows/windows-build.yml` and NOTES.md). The 0.6.2 Windows package is an
+untested beta: it has not been run on real Windows, only checked under Wine on Linux.
 
 ## Licence
 
@@ -65,7 +66,7 @@ SynSyn 1000 is free software: you can redistribute it and/or modify it under the
 the GNU Affero General Public License as published by the Free Software Foundation, either
 version 3 of the License, or (at your option) any later version (`AGPL-3.0-or-later`).
 It comes with ABSOLUTELY NO WARRANTY. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
-Where the corresponding source is published: [SOURCE_OFFER.txt](SOURCE_OFFER.txt).
+Corresponding source: https://github.com/AstroTurfmatthewofficial/synsyn-1000 (tag v0.6.2, or the commit in BUILD_INFO.txt). See [SOURCE_OFFER.txt](SOURCE_OFFER.txt).
 
 ## Credits
 - **JUCE 8** (Raw Material Software / JUCE), used under the AGPLv3 option of its dual licence.

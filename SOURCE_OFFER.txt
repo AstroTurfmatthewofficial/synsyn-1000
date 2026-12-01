@@ -9,10 +9,11 @@ The complete Corresponding Source for this build (the SynSyn 1000 source code,
 build scripts, and the exact third-party sources used, including JUCE 8.0.15)
 is available free of charge at:
 
-    [SOURCE URL PLACEHOLDER - not yet published]
+    https://github.com/AstroTurfmatthewofficial/synsyn-1000
 
-The source for a given binary release is the repository tag matching its
-version number (this package: v0.6.1).
+The source for a given binary is the commit listed in BUILD_INFO.txt included
+with that binary, or the repository tag matching its version number where one
+exists (this package: v0.6.2).
 
 You may copy, modify and redistribute this program under the terms of the
 AGPLv3. If you modify it and let users interact with it over a network, the

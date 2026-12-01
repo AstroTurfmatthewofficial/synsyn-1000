@@ -5,7 +5,7 @@
 // Preset storage and browsing (M5).
 //
 // File format (".vfpreset", human-readable XML):
-//   <SynSyn1000Preset format="1" name="..." category="Pad" author="..." version="0.6.1">
+//   <SynSyn1000Preset format="1" name="..." category="Pad" author="..." version="0.6.2">
 //     <SynSyn1000> <PARAM id="..." value="..."/> ... </SynSyn1000>
 //   </SynSyn1000Preset>
 // Pre-0.6.1 files (VST Forge Synth) used <VSTForgePreset>/<VSTForgeSynth>; they
