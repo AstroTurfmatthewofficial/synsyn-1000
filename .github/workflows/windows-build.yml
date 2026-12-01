@@ -1,0 +1,63 @@
+# Windows x64 build of SynSyn 1000 (VST3 + Standalone) with MSVC on GitHub Actions.
+# Produces a workflow artifact only: no releases, no tags, no secrets.
+name: Windows x64 build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'CMakeLists.txt'
+      - 'Source/**'
+      - 'presets/**'
+      - 'resources/**'
+      - '.github/workflows/windows-build.yml'
+
+permissions:
+  contents: read
+
+env:
+  JUCE_TAG: '8.0.15'
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out SynSyn 1000
+        uses: actions/checkout@v4
+
+      - name: Fetch JUCE ${{ env.JUCE_TAG }} into external/JUCE
+        shell: bash
+        run: git clone --depth 1 --branch "$JUCE_TAG" https://github.com/juce-framework/JUCE.git external/JUCE
+
+      - name: Configure (Visual Studio, x64, Release)
+        shell: bash
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVSTFORGE_BUILD_TESTS=OFF
+
+      - name: Build VST3 and Standalone
+        shell: bash
+        run: cmake --build build --config Release --parallel --target VSTForgeSynth_VST3 VSTForgeSynth_Standalone
+
+      - name: Stage artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          art=build/VSTForgeSynth_artefacts/Release
+          ls -R "$art"
+          mkdir -p stage
+          cp -R "$art/VST3/SynSyn 1000.vst3" stage/
+          cp "$art/Standalone/SynSyn 1000.exe" stage/
+          cp LICENSE NOTICE THIRD_PARTY_NOTICES.txt SOURCE_OFFER.txt README.md stage/
+          echo "commit=${GITHUB_SHA}" > stage/BUILD_INFO.txt
+          echo "juce=${JUCE_TAG}" >> stage/BUILD_INFO.txt
+          echo "run=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" >> stage/BUILD_INFO.txt
+          find stage -type f | sort
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: synsyn-1000-windows-x64
+          path: stage/
+          if-no-files-found: error
+          retention-days: 14
